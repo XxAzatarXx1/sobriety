@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobriety Champion - Stay Clean</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🏆 Sobriety Champion</h1>
+            <p class="tagline">You've got this. One day at a time.</p>
+        </header>
+
+        <!-- Sobriety Counter -->
+        <section class="counter-section">
+            <div class="counter-card">
+                <h2>Your Sobriety Journey</h2>
+                <div class="counter-display">
+                    <div class="counter-item">
+                        <span class="counter-number" id="days">0</span>
+                        <span class="counter-label">Days</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="hours">0</span>
+                        <span class="counter-label">Hours</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="minutes">0</span>
+                        <span class="counter-label">Minutes</span>
+                    </div>
+                </div>
+                <div class="sobriety-date">
+                    <p>Started: <span id="startDate">Not yet started</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <button class="btn btn-primary" id="startBtn">Start Fresh Today</button>
+            <button class="btn btn-warning" id="editDateBtn">📅 Set Start Date</button>
+            <button class="btn btn-danger" id="crisisBtn">🚨 CRISIS - Call Help</button>
+            <button class="btn btn-success" id="celebrateBtn">🎉 Celebrate Win</button>
+        </section>
+
+        <!-- Daily Check-in -->
+        <section class="checkin-section">
+            <h3>Daily Check-in</h3>
+            <div class="checkin-options">
+                <button class="btn btn-checkin" id="moralGood">Feeling Strong 💪</button>
+                <button class="btn btn-checkin" id="moralAverage">Average Day 😐</button>
+                <button class="btn btn-checkin" id="moralBad">Struggling 😰</button>
+            </div>
+            <div id="checkResult" class="check-result hidden"></div>
+        </section>
+
+        <!-- Craving Toolkit -->
+        <section class="toolkit-section">
+            <h3>🛠️ Craving Toolkit</h3>
+            <div class="toolkit-grid">
+                <button class="btn btn-tool" id="breathingBtn">Breathing Exercise</button>
+                <button class="btn btn-tool" id="motivationBtn">Get Motivated</button>
+                <button class="btn btn-tool" id="distractionBtn">Distraction Ideas</button>
+                <button class="btn btn-tool" id="contactBtn">Emergency Contacts</button>
+            </div>
+        </section>
+
+        <!-- Journal Section -->
+        <section class="journal-section">
+            <h3>📔 Recovery Journal</h3>
+            <div class="journal-input">
+                <textarea id="journalEntry" placeholder="Write your thoughts, feelings, or how you're doing today..."></textarea>
+                <button class="btn btn-primary" id="journalSaveBtn">Save Entry</button>
+            </div>
+            <div class="journal-entries">
+                <h4>Recent Entries</h4>
+                <div id="journalList" class="journal-list"></div>
+            </div>
+        </section>
+
+        <!-- Progress Stats -->
+        <section class="stats-section">
+            <h3>📊 Your Progress</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Check-ins</span>
+                    <span class="stat-number" id="checkinCount">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Journal Entries</span>
+                    <span class="stat-number" id="journalCount">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Mood Today</span>
+                    <span class="stat-number" id="moodToday">-</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Strongest Day</span>
+                    <span class="stat-number" id="strongestDay">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section class="resources-section">
+            <h3>📞 Help Resources</h3>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>National Helpline</h4>
+                    <p>1-800-662-4357</p>
+                    <p class="resource-info">24/7 FREE & CONFIDENTIAL</p>
+                </div>
+                <div class="resource-card">
+                    <h4>Crisis Text Line</h4>
+                    <p>Text HOME to 741741</p>
+                    <p class="resource-info">24/7 Crisis Support</p>
+                </div>
+                <div class="resource-card">
+                    <h4>Narcotics Anonymous</h4>
+                    <p>Find meetings near you</p>
+                    <p class="resource-info">Community Support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal for breathing exercise -->
+        <div id="breathingModal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn" id="closeBreathing">&times;</button>
+                <h2>Deep Breathing Exercise</h2>
+                <p>Follow the circle - breathe in and out slowly</p>
+                <div class="breathing-circle" id="breathingCircle"></div>
+                <p class="breathing-text" id="breathingText">Breathe In...</p>
+                <button class="btn btn-primary" id="endBreathing">End Exercise</button>
+            </div>
+        </div>
+
+        <!-- Modal for crisis -->
+        <div id="crisisModal" class="modal hidden">
+            <div class="modal-content crisis-modal">
+                <button class="close-btn" id="closeCrisis">&times;</button>
+                <h2>🚨 You Are Not Alone</h2>
+                <p class="crisis-message">Reach out RIGHT NOW. Someone cares.</p>
+                <div class="crisis-options">
+                    <a href="tel:1-800-662-4357" class="btn btn-danger">Call Helpline (1-800-662-4357)</a>
+                    <a href="sms:741741?body=HOME" class="btn btn-warning">Text Crisis Line</a>
+                    <a href="tel:911" class="btn btn-danger">Call 911</a>
+                </div>
+                <div class="crisis-resources">
+                    <h4>Emergency Text-Based Support</h4>
+                    <p><strong>Crisis Text Line:</strong> Text HOME to 741741</p>
+                    <h4>Why Stay?</h4>
+                    <ul>
+                        <li>You've made it this far - that's incredible strength</li>
+                        <li>This feeling will pass</li>
+                        <li>Recovery is possible</li>
+                        <li>People care about you</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for distraction ideas -->
+        <div id="distractionModal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn" id="closeDistraction">&times;</button>
+                <h2>Quick Distraction Ideas</h2>
+                <div class="distraction-list">
+                    <div class="distraction-item">
+                        <h4>🏃 Physical Activity</h4>
+                        <p>Go for a walk, do pushups, dance, stretch, or exercise</p>
+                    </div>
+                    <div class="distraction-item">
+                        <h4>🎵 Music & Entertainment</h4>
+                        <p>Listen to your favorite songs, watch comedy, or a show</p>
+                    </div>
+                    <div class="distraction-item">
+                        <h4>👥 Connect</h4>
+                        <p>Call a friend, text your sponsor, or text the crisis line</p>
+                    </div>
+                    <div class="distraction-item">
+                        <h4>🧩 Creative</h4>
+                        <p>Draw, write, cook, build something, solve puzzles</p>
+                    </div>
+                    <div class="distraction-item">
+                        <h4>🌳 Nature</h4>
+                        <p>Go outside, take deep breaths, feel the sun, observe nature</p>
+                    </div>
+                    <div class="distraction-item">
+                        <h4>🧘 Mindfulness</h4>
+                        <p>Meditate, do breathing exercises, or take a cold shower</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for motivation -->
+        <div id="motivationModal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn" id="closeMotivation">&times;</button>
+                <h2>You've Got This! 💪</h2>
+                <div id="motivationMessage" class="motivation-message"></div>
+                <button class="btn btn-primary" id="nextMotivation">Get Another Message</button>
+            </div>
+        </div>
+
+        <!-- Modal for contacts -->
+        <div id="contactModal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn" id="closeContacts">&times;</button>
+                <h2>Emergency Contacts</h2>
+                <div class="contacts-section">
+                    <h4>Add Your Contacts</h4>
+                    <div class="contact-input">
+                        <input type="text" id="contactName" placeholder="Contact name">
+                        <input type="tel" id="contactPhone" placeholder="Phone number">
+                        <button class="btn btn-primary" id="addContactBtn">Add Contact</button>
+                    </div>
+                </div>
+                <div class="contacts-list">
+                    <h4>Your Contacts</h4>
+                    <div id="userContacts"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for setting start date -->
+        <div id="dateModal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn" id="closeDate">&times;</button>
+                <h2>Set Your Sobriety Start Date</h2>
+                <p>When did you start your recovery journey?</p>
+                <div class="date-input-section">
+                    <input type="date" id="customDate" />
+                    <p class="date-helper">Select the date you got clean</p>
+                    <div style="margin-top: 20px; padding: 15px; background: #f0fff4; border-radius: 8px; border-left: 4px solid var(--success-color);">
+                        <p id="datePreview" style="color: var(--text-dark); margin-bottom: 0;"></p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" id="confirmDateBtn" style="flex: 1;">Confirm Date</button>
+                    <button class="btn btn-secondary" id="cancelDateBtn" style="flex: 1;">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reset Button (for development) -->
+        <footer class="footer">
+            <button class="btn btn-secondary" id="resetBtn">Reset All Data</button>
+            <p class="version">Sobriety Champion v1.0 - Recovery is Possible</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
